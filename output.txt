@@ -1,0 +1,10 @@
+Thread-0 is trying to withdraw 300
+Withdrawal of 300 successful.
+Remaining balance: 700
+
+Thread-1 is trying to withdraw 500
+Withdrawal of 500 successful.
+Remaining balance: 200
+
+Thread-2 is trying to withdraw 400
+Insufficient balance for withdrawal of 400

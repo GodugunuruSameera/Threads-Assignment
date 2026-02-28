@@ -1,0 +1,58 @@
+// BankAccount class
+class BankAccount {
+    private int balance;
+
+    // Constructor
+    public BankAccount(int balance) {
+        this.balance = balance;
+    }
+
+    // Synchronized withdraw method
+    public synchronized void withdraw(int amount) {
+        System.out.println(Thread.currentThread().getName() + 
+                           " is trying to withdraw " + amount);
+
+        if (balance >= amount) {
+            System.out.println("Withdrawal of " + amount + " successful.");
+            balance = balance - amount;
+            System.out.println("Remaining balance: " + balance);
+        } else {
+            System.out.println("Insufficient balance for withdrawal of " + amount);
+        }
+        System.out.println();
+    }
+}
+
+// Thread class
+class UserThread extends Thread {
+    private BankAccount account;
+    private int amount;
+
+    public UserThread(BankAccount account, int amount) {
+        this.account = account;
+        this.amount = amount;
+    }
+
+    public void run() {
+        account.withdraw(amount);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+
+        // Initial balance
+        BankAccount account = new BankAccount(1000);
+
+        // Creating threads with withdrawal amounts
+        UserThread t1 = new UserThread(account, 300);
+        UserThread t2 = new UserThread(account, 500);
+        UserThread t3 = new UserThread(account, 400);
+
+        // Starting threads
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
